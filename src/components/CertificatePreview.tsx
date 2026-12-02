@@ -31,7 +31,7 @@ import certWorldDiabetesDayBg from '../../assets/cert_world_diabetes_day_bg.svg'
 // @ts-ignore
 import certMenDayBg from '../../assets/cert_men_day_bg.svg';
 // @ts-ignore
-import certIndianNavyDayBg from '../../assets/cert_indian_navy_day_bg.png';
+import certIndianNavyDayBg from '../../assets/cert_indian_navy_day_bg.svg';
 
 const formatDate = (dateStr: string) => {
   if (!dateStr) return '';
@@ -1208,7 +1208,7 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({ data, is
             <div 
               className="absolute left-1/2 -translate-x-1/2 text-center flex items-center justify-center" 
               style={{ 
-                top: isGenerating ? '402px' : '420px', 
+                top: isGenerating ? '395px' : '420px', 
                 width: '1200px', 
                 height: '100px',
                 zIndex: 10 
