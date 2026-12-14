@@ -32,6 +32,8 @@ import certWorldDiabetesDayBg from '../../assets/cert_world_diabetes_day_bg.svg'
 import certMenDayBg from '../../assets/cert_men_day_bg.svg';
 // @ts-ignore
 import certIndianNavyDayBg from '../../assets/cert_indian_navy_day_bg.svg';
+// @ts-ignore
+import certVijayDiwasBg from '../../assets/cert_vijay_diwas_bg.png';
 
 const formatDate = (dateStr: string) => {
   if (!dateStr) return '';
@@ -115,6 +117,14 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({ data, is
 
   // Font size logic for recipient's name (different for Youth Day / Independence Day / Sports Day vs others)
   const getNameStyle = (nameText: string): React.CSSProperties => {
+    if (data.selectedTemplateId === 'vijay-diwas') {
+      const len = nameText.length || 1;
+      const calculatedSize = len <= 20 ? 78 : Math.max(36, Math.min(68, 1480 / len));
+      return {
+        fontSize: `${calculatedSize}px`,
+        color: '#B39246',
+      };
+    }
     if (data.selectedTemplateId === 'indian-navy-day') {
       const len = nameText.length || 1;
       const calculatedSize = len <= 18 ? 88 : Math.max(38, Math.min(76, 1550 / len));
@@ -1257,6 +1267,91 @@ export const CertificatePreview: React.FC<CertificatePreviewProps> = ({ data, is
               }}
             >
               <span className="text-[28px] font-bold tracking-normal text-[#000000]" style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700 }}>
+                {displayCompletedDistance()}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (data.selectedTemplateId === 'vijay-diwas') {
+    return (
+      <div 
+        ref={containerRef} 
+        className="w-full flex items-start justify-start select-none" 
+        style={isGenerating ? { width: '1414px', minWidth: '1414px' } : undefined}
+        id="cert-preview-wrapper"
+      >
+        <div style={wrapperStyle} className="transition-all duration-200">
+          <div style={innerStyle} className="bg-white relative shadow-none" id="certificate-print-area">
+            {/* Background Image */}
+            <div className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }}>
+              <img 
+                src={certVijayDiwasBg} 
+                alt="Certificate Background" 
+                className="w-full h-full object-cover" 
+                style={{ width: '1414px', height: '970px', maxWidth: 'none', maxHeight: 'none' }}
+                width="1414" 
+                height="970" 
+              />
+            </div>
+
+            {/* Recipient Name */}
+            <div 
+              className="absolute left-1/2 -translate-x-1/2 text-center flex items-center justify-center" 
+              style={{ 
+                top: isGenerating ? '382px' : '398px', 
+                width: '1200px', 
+                height: '100px',
+                zIndex: 10 
+              }}
+            >
+              <h2 
+                className="font-bold tracking-normal text-center"
+                style={{
+                  ...getNameStyle(data.name || 'YOUR NAME HERE'),
+                  fontFamily: '"Playfair Display", "Cormorant Garamond", "Cinzel", serif',
+                  fontWeight: 700,
+                  color: '#B39246',
+                  textShadow: '0 2px 3px rgba(0, 0, 0, 0.16)',
+                  letterSpacing: '0.01em',
+                  margin: 0,
+                  padding: 0,
+                  lineHeight: '1.05',
+                }}
+              >
+                {(data.name || '').trim() || 'YOUR NAME HERE'}
+              </h2>
+            </div>
+
+            {/* Duration Stat (placed above the line) */}
+            <div 
+              className="absolute text-center" 
+              style={{ 
+                left: '326px', 
+                top: isGenerating ? '612px' : '628px', 
+                width: '260px', 
+                zIndex: 10 
+              }}
+            >
+              <span className="text-[30px] font-medium tracking-normal text-[#203051]" style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontWeight: 500 }}>
+                {data.duration || '00:00:00'}
+              </span>
+            </div>
+
+            {/* Distance Stat (placed above the line) */}
+            <div 
+              className="absolute text-center" 
+              style={{ 
+                left: '827px', 
+                top: isGenerating ? '612px' : '628px', 
+                width: '260px', 
+                zIndex: 10 
+              }}
+            >
+              <span className="text-[30px] font-medium tracking-normal text-[#203051]" style={{ fontFamily: '"Poppins", "Inter", sans-serif', fontWeight: 500 }}>
                 {displayCompletedDistance()}
               </span>
             </div>

@@ -10,6 +10,7 @@ import { template as nationalUnityDay } from './national-unity-day/template';
 import { template as worldDiabetesDay } from './world-diabetes-day/template';
 import { template as menDay } from './men-day/template';
 import { template as indianNavyDay } from './indian-navy-day/template';
+import { template as vijayDiwas } from './vijay-diwas/template';
 import { TemplateConfig } from '../types';
 
 export const TEMPLATES: TemplateConfig[] = [
@@ -25,6 +26,7 @@ export const TEMPLATES: TemplateConfig[] = [
   worldDiabetesDay,
   menDay,
   indianNavyDay,
+  vijayDiwas,
 ];
 
 export function getTemplateForEvent(eventName: string): TemplateConfig | null {
@@ -61,6 +63,9 @@ export function getTemplateForEvent(eventName: string): TemplateConfig | null {
   }
   if (norm === 'indian-navy-day' || norm === 'indian_navy_day') {
     return indianNavyDay;
+  }
+  if (norm === 'vijay-diwas' || norm === 'vijay_diwas') {
+    return vijayDiwas;
   }
   if (norm) {
     return morningRide;
