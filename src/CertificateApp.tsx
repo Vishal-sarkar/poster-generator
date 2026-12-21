@@ -186,6 +186,7 @@ export default function CertificateApp() {
         const isMenDay = template.id === 'men-day';
         const isNavyDay = template.id === 'indian-navy-day';
         const isVijayDiwas = template.id === 'vijay-diwas';
+        const isChristmasDay = template.id === 'christmas-day';
         return {
           ...initialData,
           selectedTemplateId: template.id,
@@ -203,8 +204,10 @@ export default function CertificateApp() {
             ? (isWalkRunning ? 'Indian Navy Day Run/Walk Virtual Challenge' : 'Indian Navy Day Cycling Virtual Challenge')
             : isVijayDiwas
             ? (isWalkRunning ? 'Vijay Diwas Run/Walk Virtual Challenge' : 'Vijay Diwas Cycling Virtual Challenge')
+            : isChristmasDay
+            ? (isWalkRunning ? 'Christmas Day Run/Walk Virtual Challenge' : 'Christmas Day Cycling Virtual Challenge')
             : initialData.rideName,
-          rideDate: isIAF ? '2026-10-08' : isUNDay ? '2026-10-24' : isUnityDay ? '2026-10-31' : isDiabetesDay ? '2026-11-14' : isMenDay ? '2026-11-19' : isNavyDay ? '2026-12-04' : isVijayDiwas ? '2026-12-16' : initialData.rideDate,
+          rideDate: isIAF ? '2026-10-08' : isUNDay ? '2026-10-24' : isUnityDay ? '2026-10-31' : isDiabetesDay ? '2026-11-14' : isMenDay ? '2026-11-19' : isNavyDay ? '2026-12-04' : isVijayDiwas ? '2026-12-16' : isChristmasDay ? '2026-12-25' : initialData.rideDate,
         };
       }
     }
@@ -365,6 +368,13 @@ export default function CertificateApp() {
                 : 'Vijay Diwas Cycling Virtual Challenge';
               if (!prev.rideDate) {
                 nextRideDate = '2026-12-16';
+              }
+            } else if (template.id === 'christmas-day' && (!prev.rideName || prev.rideName.includes('Christmas Day'))) {
+              nextRideName = path.includes('/walk-runing') 
+                ? 'Christmas Day Run/Walk Virtual Challenge'
+                : 'Christmas Day Cycling Virtual Challenge';
+              if (!prev.rideDate) {
+                nextRideDate = '2026-12-25';
               }
             }
           }
