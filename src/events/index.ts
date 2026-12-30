@@ -12,6 +12,7 @@ import { template as menDay } from './men-day/template';
 import { template as indianNavyDay } from './indian-navy-day/template';
 import { template as vijayDiwas } from './vijay-diwas/template';
 import { template as christmasDay } from './christmas-day/template';
+import { template as theFirstRun } from './the-first-run/template';
 import { TemplateConfig } from '../types';
 
 export const TEMPLATES: TemplateConfig[] = [
@@ -29,6 +30,7 @@ export const TEMPLATES: TemplateConfig[] = [
   indianNavyDay,
   vijayDiwas,
   christmasDay,
+  theFirstRun,
 ];
 
 export function getTemplateForEvent(eventName: string): TemplateConfig | null {
@@ -71,6 +73,9 @@ export function getTemplateForEvent(eventName: string): TemplateConfig | null {
   }
   if (norm === 'christmas-day' || norm === 'christmas_day') {
     return christmasDay;
+  }
+  if (norm === 'the-first-run' || norm === 'the_first_run') {
+    return theFirstRun;
   }
   if (norm) {
     return morningRide;
