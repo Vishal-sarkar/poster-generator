@@ -187,6 +187,7 @@ export default function CertificateApp() {
         const isNavyDay = template.id === 'indian-navy-day';
         const isVijayDiwas = template.id === 'vijay-diwas';
         const isChristmasDay = template.id === 'christmas-day';
+        const isTheFirstRun = template.id === 'the-first-run';
         return {
           ...initialData,
           selectedTemplateId: template.id,
@@ -206,8 +207,10 @@ export default function CertificateApp() {
             ? (isWalkRunning ? 'Vijay Diwas Run/Walk Virtual Challenge' : 'Vijay Diwas Cycling Virtual Challenge')
             : isChristmasDay
             ? (isWalkRunning ? 'Christmas Day Run/Walk Virtual Challenge' : 'Christmas Day Cycling Virtual Challenge')
+            : isTheFirstRun
+            ? (isWalkRunning ? 'The First Run 2027 Run/Walk Virtual Challenge' : 'The First Run 2027 Cycling Virtual Challenge')
             : initialData.rideName,
-          rideDate: isIAF ? '2026-10-08' : isUNDay ? '2026-10-24' : isUnityDay ? '2026-10-31' : isDiabetesDay ? '2026-11-14' : isMenDay ? '2026-11-19' : isNavyDay ? '2026-12-04' : isVijayDiwas ? '2026-12-16' : isChristmasDay ? '2026-12-25' : initialData.rideDate,
+          rideDate: isIAF ? '2026-10-08' : isUNDay ? '2026-10-24' : isUnityDay ? '2026-10-31' : isDiabetesDay ? '2026-11-14' : isMenDay ? '2026-11-19' : isNavyDay ? '2026-12-04' : isVijayDiwas ? '2026-12-16' : isChristmasDay ? '2026-12-25' : isTheFirstRun ? '2027-01-01' : initialData.rideDate,
         };
       }
     }
@@ -375,6 +378,13 @@ export default function CertificateApp() {
                 : 'Christmas Day Cycling Virtual Challenge';
               if (!prev.rideDate) {
                 nextRideDate = '2026-12-25';
+              }
+            } else if (template.id === 'the-first-run' && (!prev.rideName || prev.rideName.includes('The First Run'))) {
+              nextRideName = path.includes('/walk-runing') 
+                ? 'The First Run 2027 Run/Walk Virtual Challenge'
+                : 'The First Run 2027 Cycling Virtual Challenge';
+              if (!prev.rideDate) {
+                nextRideDate = '2027-01-01';
               }
             }
           }
